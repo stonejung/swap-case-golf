@@ -1,13 +1,9 @@
 import fs from "node:fs";
-
-const input = process.env.MAKEFUN_INPUT_DIR || "/input";
-const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = fs.readdirSync(input)[0];
-const bytes = fs.readFileSync(`${input}/${name}`);
-
-for (let i = 0; i < bytes.length; i++) {
-  const letter = bytes[i] | 32;
-  if (letter > 96 && letter < 123) bytes[i] ^= 32;
+const { MAKEFUN_INPUT_DIR: dir = "/input", MAKEFUN_OUTPUT_DIR: out = "/output" } = process.env;
+const [file] = fs.readdirSync(dir);
+const data = fs.readFileSync(dir + "/" + file);
+for (const i in data) {
+  const code = data[i] | 32;
+  if (code > 96 && code < 123) data[i] ^= 32;
 }
-
-fs.writeFileSync(`${output}/${name.replace(".in", ".out")}`, bytes);
+fs.writeFileSync(out + "/" + file.replace(/in$/, "out"), data);
